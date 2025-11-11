@@ -1,0 +1,22 @@
+server:
+  port: 8060
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+
+
+  # CORS ??
+  webflux:
+    cors:
+      mappings:
+        "[/**]":
+          allowedOrigins: "http://192.168.182.128:5173"
+          allowedMethods: "*"
+          allowedHeaders: "*"
+          allowCredentials: true
