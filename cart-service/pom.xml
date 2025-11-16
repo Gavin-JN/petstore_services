@@ -11,8 +11,8 @@
     <groupId>com.csu</groupId>
     <artifactId>cart-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>tlmall-cart</name>
-    <description>tlmall-cart</description>
+    <name>cart-service</name>
+    <description>cart-service</description>
     <url/>
     <licenses>
         <license/>
@@ -102,6 +102,13 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-openfeign</artifactId>
+            <version>4.3.0</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-loadbalancer -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
             <version>4.3.0</version>
         </dependency>
 

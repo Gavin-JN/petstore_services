@@ -87,14 +87,12 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String uri = request.getRequestURI();
         String method = request.getMethod();
 
-        boolean isPublic = uri.contains("/api/name")
-                || (uri.contains("/api/account") && ("POST".equals(method) || "GET".equals(method)))
-                || (uri.contains("/api/user") && "POST".equals(method))
-                || uri.contains("/api/category")
-                || uri.contains("/api/photo")
-                || uri.contains("/api/oauth/render")
-                || uri.contains("/api/oauth/callback")
-                || uri.contains("/api/oauth/redirect");
+        boolean isPublic = uri.contains("/api/accounts/sessions") // 或更严格的匹配，如 startsWith
+                || (uri.contains("/api/accounts") && ("POST".equals(method) || "GET".equals(method)))
+                || (uri.contains("/api/accounts/status") && "GET".equals(method))
+                || uri.contains("/api/categories")
+                || uri.contains("/api/photos")
+                || uri.contains("/api/oauth");
 
         System.out.println("===== 请求调试信息 =====");
         System.out.println("getRequestURI: " + request.getRequestURI());

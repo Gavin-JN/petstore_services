@@ -45,7 +45,7 @@ public class AccountController {
     private AccountService accountService;
 
     @GetMapping()
-    public CommonResponse<Object> login(@RequestBody @Validated Account account) throws NoSuchAlgorithmException {
+    public CommonResponse<Object> login(@Validated Account account) throws NoSuchAlgorithmException {
         return accountService.login(account);
     }
 

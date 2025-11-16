@@ -58,5 +58,11 @@ public class CartController {
         return cartService.getFaverList(username);
     }
 
+    @GetMapping("/order")
+    public CommonResponse<Object> getOrder(){
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        return cartService.getOrder(username);
+    }
+
 
 }

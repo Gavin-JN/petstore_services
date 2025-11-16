@@ -11,8 +11,8 @@
     <groupId>com.csu</groupId>
     <artifactId>catalog-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>tlmall-catalog</name>
-    <description>tlmall-catalog</description>
+    <name>catalog-service</name>
+    <description>catalog-service</description>
     <url/>
     <licenses>
         <license/>

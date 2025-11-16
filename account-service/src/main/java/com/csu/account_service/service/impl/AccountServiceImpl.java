@@ -37,9 +37,9 @@ public class AccountServiceImpl implements AccountService {
         queryWrapper.eq("username", name);
         boolean isExit=accountMapper.exists(queryWrapper);
         if(isExit){
-            return CommonResponse.createForError("exited");
+            return CommonResponse.createForError("exist");
         }else {
-            return CommonResponse.createForSuccessMessage("not exit");
+            return CommonResponse.createForSuccessMessage("not exist");
         }
     }
 

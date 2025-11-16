@@ -6,7 +6,7 @@ import com.csu.cart_service.common.CommonResponse;
 import com.csu.cart_service.entity.*;
 import com.csu.cart_service.persistence.*;
 import com.csu.cart_service.service.CartService;
-import com.csu.cart_service.service.CatalogService;
+import com.csu.cart_service.service.CatalogServiceClient;
 import com.csu.cart_service.vo.CartVo;
 import com.csu.cart_service.vo.OrderVo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +32,7 @@ public class CartServiceImpl implements CartService {
     private ItemQuantityMapper itemQuantityMapper;
 
     @Autowired
-    private CatalogService catalogService;
+    private CatalogServiceClient catalogServiceClient;
 
     @Autowired
     private UserMapper userMapper;
@@ -55,11 +55,11 @@ public class CartServiceImpl implements CartService {
         List<CartItem> itemList=cartVo.getCart().getItemList();
         double total=0;
         for(int i=0;i<cartVo.getCart().getItemList().size();i++){
-            Item item= (Item) catalogService.getItem( itemList.get(i).getItemId()).getData();
+            Item item= (Item) catalogServiceClient.getItem( itemList.get(i).getItemId()).getData();
             itemList.get(i).setItem(item);
             itemList.get(i).setInStock(item.getStatus().equals("1"));
             itemList.get(i).setTotal(BigDecimal.valueOf((item.getListPrice().doubleValue()*itemList.get(i).getQuantity())));
-            itemList.get(i).getItem().setProduct((Product) catalogService.getCategoryProducts(itemList.get(i).getItem().getProductId()).getData());
+            itemList.get(i).getItem().setProduct((Product) catalogServiceClient.getCategoryProducts(itemList.get(i).getItem().getProductId()).getData());
             items2.add(item);
             total+=itemList.get(i).getQuantity() * item.getListPrice().doubleValue();
         }
@@ -88,7 +88,7 @@ public class CartServiceImpl implements CartService {
     public CommonResponse<Object> getFaverList(String username) {
         User user = userMapper.selectOne(new QueryWrapper<User>().eq("username", username));
         List<Product> productList=new ArrayList<>();
-        productList=(List<Product>)catalogService.getCategory(user.getFaverCategory()).getData();
+        productList=(List<Product>)catalogServiceClient.getCategory(user.getFaverCategory()).getData();
 
         return CommonResponse.createForSuccess(productList);
     }
@@ -240,11 +240,11 @@ public class CartServiceImpl implements CartService {
         List<CartItem> itemList=cartVo.getCart().getItemList();
         double total=0;
         for(int i=0;i<cartVo.getCart().getItemList().size();i++){
-            Item item= (Item) catalogService.getItem( itemList.get(i).getItemId()).getData();
+            Item item= (Item) catalogServiceClient.getItem( itemList.get(i).getItemId()).getData();
             itemList.get(i).setItem(item);
             itemList.get(i).setInStock(item.getStatus().equals("1"));
             itemList.get(i).setTotal(BigDecimal.valueOf((item.getListPrice().doubleValue()*itemList.get(i).getQuantity())));
-            itemList.get(i).getItem().setProduct((Product) catalogService.getCategoryProducts(itemList.get(i).getItem().getProductId()).getData());
+            itemList.get(i).getItem().setProduct((Product) catalogServiceClient.getCategoryProducts(itemList.get(i).getItem().getProductId()).getData());
             items2.add(item);
             total+=itemList.get(i).getQuantity() * item.getListPrice().doubleValue();
         }

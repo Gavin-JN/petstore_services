@@ -9,14 +9,63 @@ spring:
     nacos:
       discovery:
         server-addr: localhost:8848
+        ip: 127.0.0.1
 
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true   # 推荐加上，避免大小写问题
 
-  # CORS ??
-  webflux:
-    cors:
-      mappings:
-        "[/**]":
-          allowedOrigins: "http://192.168.182.128:5173"
-          allowedMethods: "*"
-          allowedHeaders: "*"
-          allowCredentials: true
+      routes:
+        # 1. 商品服务路由（catalog-service）
+        - id: catalog-service-route
+          uri: lb://catalog-service
+          predicates:
+            - Path=/api/catalogs/**
+          filters:
+            - StripPrefix=0
+
+        # 2. 购物车服务路由（cart-service）
+        - id: cart-service-route
+          uri: lb://cart-service
+          predicates:
+            - Path=/api/carts/**
+          filters:
+            - StripPrefix=0
+
+        # 3. 账户服务路由（account-service）
+        - id: account-service-route
+          uri: lb://account-service
+          predicates:
+            - Path=/api/accounts/**
+          filters:
+            - StripPrefix=0
+
+        # 4. 订单服务路由（order-service）
+        - id: order-service-route
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - StripPrefix=0
+
+        # 5. 图片服务路由（photo-service）
+        - id: photo-service-route
+          uri: lb://photo-service
+          predicates:
+            - Path=/api/photos/**
+          filters:
+            - StripPrefix=0
+
+      # --- 正确的 CORS 配置 ---
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        corsConfigurations:
+          "[/**]":
+            allowedOriginPatterns:
+              - "http://localhost:5173"  # 前端地址必须明确写
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            exposedHeaders: "*"
+            allowCredentials: true

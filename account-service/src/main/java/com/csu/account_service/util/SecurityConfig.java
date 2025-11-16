@@ -23,15 +23,16 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource())) // ⭐添加这句
                 .csrf(csrf-> csrf.disable())
                 .authorizeHttpRequests(auth->auth
-                        .requestMatchers("/api/name").permitAll()  //名字是否存在
-                        .requestMatchers(HttpMethod.POST, "/api/account").permitAll()  //登录
-                        .requestMatchers(HttpMethod.GET,"/api/account").permitAll()  //查看当前是否登录
-                        .requestMatchers( HttpMethod.POST,"/api/user").permitAll()  //注册
-                        .requestMatchers("/api/category/**").permitAll()  //各种商品信息
-                        .requestMatchers("/api/photo").permitAll()   //图片资源
-                        .requestMatchers(HttpMethod.GET,"/api/oauth/render").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/api/oauth/callback").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/api/oauth/redirect").permitAll()
+
+                        // 公开接口放行
+                        .requestMatchers("/api/accounts/sessions").permitAll()//当前是否登录
+                        .requestMatchers(HttpMethod.GET,"/api/accounts").permitAll()//登录
+                        .requestMatchers(HttpMethod.POST,"/api/accounts").permitAll()//注册
+                        .requestMatchers(HttpMethod.GET,"/api/accounts/status").permitAll()//用户名是否存在
+                        .requestMatchers("/api/accounts/oauth/**").permitAll()//第三方登录
+                        .requestMatchers("/api/categories/**").permitAll()//商品信息
+                        .requestMatchers("/api/photos").permitAll()//图片
+                        // 其他接口需要认证（实际由 JWT 过滤器判断）
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

@@ -9,13 +9,13 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "http://192.168.182.128:5173")
 @RestController
 @Validated
-@RequestMapping("/api")
+@RequestMapping("/api/photos")
 public class PhotoController {
 
     @Autowired
     PhotoService photoService;
 
-    @GetMapping("/photo")
+    @GetMapping()
     public CommonResponse<Object> photo(@RequestParam("id") String id) {
         return photoService.getPhotoById(id);
     }
